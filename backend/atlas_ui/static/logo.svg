@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Bronze gradient for the sphere -->
+    <radialGradient id="sphereGrad" cx="40%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FDE8C8"/>
+      <stop offset="30%" stop-color="#D4A050"/>
+      <stop offset="70%" stop-color="#8B5A2B"/>
+      <stop offset="100%" stop-color="#3C230F"/>
+    </radialGradient>
+    
+    <!-- Bronze gradient for Atlas body -->
+    <linearGradient id="atlasGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DAA520"/>
+      <stop offset="50%" stop-color="#B87333"/>
+      <stop offset="100%" stop-color="#6B4423"/>
+    </linearGradient>
+    
+    <!-- Bronze gradient for rings -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DEB887"/>
+      <stop offset="50%" stop-color="#CD7F32"/>
+      <stop offset="100%" stop-color="#8B5A2B"/>
+    </linearGradient>
+    
+    <!-- Outer glow -->
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="#1a1410"/>
+    </radialGradient>
+    
+    <!-- Background gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1E1812"/>
+      <stop offset="100%" stop-color="#060508"/>
+    </radialGradient>
+    
+    <!-- Sphere highlight -->
+    <radialGradient id="highlight" cx="35%" cy="30%" r="25%">
+      <stop offset="0%" stop-color="#FFF5E0" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    
+    <!-- Filter for bronze metallic effect -->
+    <filter id="bronzeGlow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#CD7F32" flood-opacity="0.3" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bgGrad)" rx="24"/>
+  <circle cx="256" cy="256" r="256" fill="url(#glowGrad)"/>
+  
+  <!-- Decorative stars -->
+  <circle cx="80" cy="90" r="2" fill="#DEB887" opacity="0.6"/>
+  <circle cx="430" cy="120" r="1.5" fill="#DEB887" opacity="0.4"/>
+  <circle cx="120" cy="60" r="1" fill="#CD7F32" opacity="0.5"/>
+  <circle cx="400" cy="70" r="2" fill="#DEB887" opacity="0.5"/>
+  <circle cx="60" cy="200" r="1.5" fill="#DEB887" opacity="0.3"/>
+  <circle cx="450" cy="220" r="1" fill="#CD7F32" opacity="0.4"/>
+  
+  <!-- Outer celestial ring (bronze) -->
+  <circle cx="256" cy="210" r="140" fill="none" stroke="url(#ringGrad)" stroke-width="4" filter="url(#bronzeGlow)"/>
+  <circle cx="256" cy="210" r="138" fill="none" stroke="#8B5A2B" stroke-width="1" opacity="0.5"/>
+  
+  <!-- Orbital ring - tilted -->
+  <ellipse cx="256" cy="210" rx="140" ry="50" fill="none" stroke="#6B4423" stroke-width="1.5" opacity="0.6" transform="rotate(25 256 210)"/>
+  <ellipse cx="256" cy="210" rx="140" ry="50" fill="none" stroke="#6B4423" stroke-width="1.5" opacity="0.6" transform="rotate(-25 256 210)"/>
+  
+  <!-- Celestial sphere (the world) -->
+  <circle cx="256" cy="210" r="90" fill="url(#sphereGrad)"/>
+  <circle cx="256" cy="210" r="90" fill="url(#highlight)"/>
+  
+  <!-- Grid lines on sphere -->
+  <ellipse cx="256" cy="210" rx="90" ry="30" fill="none" stroke="#3C230F" stroke-width="1" opacity="0.5"/>
+  <ellipse cx="256" cy="210" rx="90" ry="60" fill="none" stroke="#3C230F" stroke-width="1" opacity="0.4"/>
+  <ellipse cx="256" cy="210" rx="30" ry="90" fill="none" stroke="#3C230F" stroke-width="1" opacity="0.5"/>
+  <ellipse cx="256" cy="210" rx="60" ry="90" fill="none" stroke="#3C230F" stroke-width="1" opacity="0.4"/>
+  <line x1="256" y1="120" x2="256" y2="300" stroke="#3C230F" stroke-width="1" opacity="0.4"/>
+  <line x1="166" y1="210" x2="346" y2="210" stroke="#3C230F" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Atlas figure silhouette -->
+  <g filter="url(#bronzeGlow)">
+    <!-- Head -->
+    <circle cx="256" cy="320" r="18" fill="url(#atlasGrad)"/>
+    <!-- Neck -->
+    <rect x="248" y="335" width="16" height="12" rx="4" fill="#B87333"/>
+    <!-- Shoulders / Upper body -->
+    <path d="M 216 347 Q 256 330 296 347 L 290 380 Q 256 370 220 380 Z" fill="url(#atlasGrad)"/>
+    <!-- Left arm reaching up to sphere -->
+    <path d="M 216 347 Q 195 310 200 270 Q 205 240 210 220" fill="none" stroke="url(#atlasGrad)" stroke-width="12" stroke-linecap="round"/>
+    <!-- Right arm reaching up to sphere -->
+    <path d="M 296 347 Q 317 310 312 270 Q 307 240 302 220" fill="none" stroke="url(#atlasGrad)" stroke-width="12" stroke-linecap="round"/>
+    <!-- Torso -->
+    <path d="M 225 380 Q 230 420 235 450 L 277 450 Q 282 420 287 380 Z" fill="url(#atlasGrad)"/>
+    <!-- Legs -->
+    <path d="M 235 450 Q 230 470 225 490 L 245 490 Q 250 470 250 460" fill="url(#atlasGrad)"/>
+    <path d="M 277 450 Q 282 470 287 490 L 267 490 Q 262 470 262 460" fill="url(#atlasGrad)"/>
+  </g>
+  
+  <!-- Bronze highlights on Atlas -->
+  <path d="M 220 380 Q 256 370 292 380" fill="none" stroke="#DEB887" stroke-width="2" opacity="0.5"/>
+  <path d="M 235 400 Q 256 395 277 400" fill="none" stroke="#DEB887" stroke-width="1.5" opacity="0.4"/>
+  
+  <!-- "A" lettermark overlay on sphere -->
+  <text x="256" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="72" font-weight="bold" fill="#FFF5E0" opacity="0.85">A</text>
+  <text x="256" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="72" font-weight="bold" fill="none" stroke="#CD7F32" stroke-width="1" opacity="0.6">A</text>
+  
+  <!-- Corner ornaments -->
+  <g opacity="0.4">
+    <circle cx="40" cy="40" r="6" fill="none" stroke="#B87333" stroke-width="1.5"/>
+    <circle cx="472" cy="40" r="6" fill="none" stroke="#B87333" stroke-width="1.5"/>
+    <circle cx="40" cy="472" r="6" fill="none" stroke="#B87333" stroke-width="1.5"/>
+    <circle cx="472" cy="472" r="6" fill="none" stroke="#B87333" stroke-width="1.5"/>
+  </g>
+</svg>
