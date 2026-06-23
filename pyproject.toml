@@ -1,8 +1,8 @@
 [project]
-name = "open-webui"
-description = "Open WebUI"
+name = "atlas-ui"
+description = "Atlas UI — Self-hosted AI chat interface"
 authors = [
-    { name = "Timothy Jaeryang Baek", email = "tim@openwebui.com" }
+    { name = "Atlas Team", email = "atlas@growinge.com" }
 ]
 license = { file = "LICENSE" }
 dependencies = [
@@ -173,7 +173,7 @@ all = [
 ]
 
 [project.scripts]
-open-webui = "open_webui:app"
+atlas-ui = "atlas_ui:app"
 
 [build-system]
 requires = ["hatchling"]
@@ -205,7 +205,7 @@ exclude = [
     "webui.db",
     "chroma.sqlite3",
 ]
-force-include = { "CHANGELOG.md" = "open_webui/CHANGELOG.md", build = "open_webui/frontend" }
+force-include = { "CHANGELOG.md" = "atlas_ui/CHANGELOG.md", build = "atlas_ui/frontend" }
 
 [tool.codespell]
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file

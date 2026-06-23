@@ -438,7 +438,7 @@
 				'about us',
 				'aboutapp',
 				'aboutme',
-				'aboutopenwebui',
+				'aboutatlasui',
 				'aboutpage',
 				'aboutus',
 				'check for updates',
