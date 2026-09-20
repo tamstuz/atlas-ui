@@ -134,7 +134,7 @@ if [[ "$enable_playwright" == true ]]; then
   compose_files+=("-f" "docker-compose.playwright.yaml")
 fi
 
-export OPEN_WEBUI_PORT="$webui_port"
+export ATLAS_UI_PORT="$webui_port"
 
 up_args=("up" "-d" "--remove-orphans" "--force-recreate")
 if [[ "$build_image" == true ]]; then

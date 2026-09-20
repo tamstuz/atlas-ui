@@ -1,4 +1,3 @@
-import json
 import logging
 import os
 import re
@@ -33,6 +32,7 @@ from atlas_ui.config import (
     UPLOAD_DIR,
 )
 from atlas_ui.constants import ERROR_MESSAGES
+from atlas_ui.utils.json_codec import JSONCodec
 
 log = logging.getLogger(__name__)
 
@@ -211,7 +211,7 @@ class GCSStorageProvider(StorageProvider):
 
         if GOOGLE_APPLICATION_CREDENTIALS_JSON:
             self.gcs_client = storage.Client.from_service_account_info(
-                info=json.loads(GOOGLE_APPLICATION_CREDENTIALS_JSON)
+                info=JSONCodec.loads(GOOGLE_APPLICATION_CREDENTIALS_JSON)
             )
         else:
             # if no credentials json is provided, credentials will be picked up from the environment

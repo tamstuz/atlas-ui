@@ -23,11 +23,14 @@
 		const manifest = extractFrontmatter(data.content);
 		if (compareVersion(manifest?.required_atlas_ui_version ?? '0.0.0', WEBUI_VERSION)) {
 			console.log('Version is lower than required');
+			// LICENSE covers this Atlas UI wordmark.
+			// Do not alter, remove, obscure, or replace it except as LICENSE permits:
+			// https://docs.atlas-ui.local/license.
 			toast.error(
 				$i18n.t(
-					'Atlas UI version (v{{OPEN_WEBUI_VERSION}}) is lower than required version (v{{REQUIRED_VERSION}})',
+					'Atlas UI version (v{{ATLAS_UI_VERSION}}) is lower than required version (v{{REQUIRED_VERSION}})',
 					{
-						OPEN_WEBUI_VERSION: WEBUI_VERSION,
+						ATLAS_UI_VERSION: WEBUI_VERSION,
 						REQUIRED_VERSION: manifest?.required_atlas_ui_version ?? '0.0.0'
 					}
 				)
@@ -60,6 +63,11 @@
 	};
 
 	onMount(async () => {
+		if (!$config?.features?.enable_plugins) {
+			goto('/admin', { replaceState: true });
+			return;
+		}
+
 		console.log('mounted');
 		const id = $page.url.searchParams.get('id');
 
@@ -76,7 +84,7 @@
 </script>
 
 {#if func}
-	<div class="px-[16px] h-full">
+	<div class="px-[1rem] h-full min-w-0 overflow-x-hidden">
 		<FunctionEditor
 			edit={true}
 			id={func.id}

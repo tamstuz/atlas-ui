@@ -20,11 +20,14 @@
 		const manifest = extractFrontmatter(data.content);
 		if (compareVersion(manifest?.required_atlas_ui_version ?? '0.0.0', WEBUI_VERSION)) {
 			console.log('Version is lower than required');
+			// LICENSE covers this Atlas UI wordmark.
+			// Do not alter, remove, obscure, or replace it except as LICENSE permits:
+			// https://docs.atlas-ui.local/license.
 			toast.error(
 				$i18n.t(
-					'Atlas UI version (v{{OPEN_WEBUI_VERSION}}) is lower than required version (v{{REQUIRED_VERSION}})',
+					'Atlas UI version (v{{ATLAS_UI_VERSION}}) is lower than required version (v{{REQUIRED_VERSION}})',
 					{
-						OPEN_WEBUI_VERSION: WEBUI_VERSION,
+						ATLAS_UI_VERSION: WEBUI_VERSION,
 						REQUIRED_VERSION: manifest?.required_atlas_ui_version ?? '0.0.0'
 					}
 				)
@@ -77,17 +80,19 @@
 </script>
 
 {#if tool}
-	<ToolkitEditor
-		edit={true}
-		id={tool.id}
-		name={tool.name}
-		meta={tool.meta}
-		content={tool.content}
-		accessGrants={tool.access_grants ?? []}
-		onSave={(value) => {
-			saveHandler(value);
-		}}
-	/>
+	<div class="h-full min-w-0 overflow-x-hidden">
+		<ToolkitEditor
+			edit={true}
+			id={tool.id}
+			name={tool.name}
+			meta={tool.meta}
+			content={tool.content}
+			accessGrants={tool.access_grants ?? []}
+			onSave={(value) => {
+				saveHandler(value);
+			}}
+		/>
+	</div>
 {:else}
 	<div class="flex items-center justify-center h-full">
 		<div class=" pb-16">

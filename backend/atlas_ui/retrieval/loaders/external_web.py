@@ -30,6 +30,9 @@ class ExternalWebLoader(BaseLoader):
                 response = requests.post(
                     self.external_url,
                     headers={
+                        # LICENSE covers this Atlas UI user-agent identifier.
+                        # Do not alter, remove, obscure, or replace it except as LICENSE permits:
+                        # https://docs.atlas-ui.local/license.
                         'User-Agent': 'Atlas UI (https://github.com/tamstuz/atlas-ui) External Web Loader',
                         'Authorization': f'Bearer {self.external_api_key}',
                     },

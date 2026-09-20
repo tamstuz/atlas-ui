@@ -1,18 +1,16 @@
-# Atlas UI 🛰️
+# Atlas UI 👋
 
-![GitHub stars](https://img.shields.io/github/stars/atlas-ui/atlas-ui?style=social)
-![GitHub forks](https://img.shields.io/github/forks/atlas-ui/atlas-ui?style=social)
-![GitHub watchers](https://img.shields.io/github/watchers/atlas-ui/atlas-ui?style=social)
-![GitHub repo size](https://img.shields.io/github/repo-size/atlas-ui/atlas-ui)
-![GitHub language count](https://img.shields.io/github/languages/count/atlas-ui/atlas-ui)
-![GitHub top language](https://img.shields.io/github/languages/top/atlas-ui/atlas-ui)
-![GitHub last commit](https://img.shields.io/github/last-commit/atlas-ui/atlas-ui?color=red)
+![GitHub stars](https://img.shields.io/github/stars/tamstuz/atlas-ui?style=social)
+![GitHub forks](https://img.shields.io/github/forks/tamstuz/atlas-ui?style=social)
+![GitHub watchers](https://img.shields.io/github/watchers/tamstuz/atlas-ui?style=social)
+![GitHub repo size](https://img.shields.io/github/repo-size/tamstuz/atlas-ui)
+![GitHub language count](https://img.shields.io/github/languages/count/tamstuz/atlas-ui)
+![GitHub top language](https://img.shields.io/github/languages/top/tamstuz/atlas-ui)
+![GitHub last commit](https://img.shields.io/github/last-commit/tamstuz/atlas-ui?color=red)
 [![Discord](https://img.shields.io/badge/Discord-Open_WebUI-blue?logo=discord&logoColor=white)](https://discord.gg/5rJgQTnV4s)
-[![](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/tjbck)
+[![](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/atlas-ui)
 
-![Atlas UI Banner](./banner.png)
-
-**Atlas UI is an [extensible](https://docs.atlas-ui.local/features/extensibility/plugin), feature-rich, and user-friendly self-hosted AI platform designed to operate entirely offline.** It supports various LLM runners like **Ollama** and **OpenAI-compatible APIs**, with **built-in inference engine** for RAG, making it a **powerful AI deployment solution**.
+Atlas UI is **a home for AI**, a self-hosted AI platform that's **[extensible](https://docs.atlas-ui.local/features/extensibility/plugin/)**, **[feature-rich](https://docs.atlas-ui.local/features/)**, user-friendly, and built to run **[entirely offline](https://atlas-ui.local/sovereign-ai)**. With support for **Ollama** and **OpenAI-compatible APIs**, it gives you a powerful, provider-agnostic interface for both local and cloud-based models.
 
 Passionate about open-source AI? [Join our team →](https://careers.atlas-ui.local/)
 
@@ -20,64 +18,86 @@ Passionate about open-source AI? [Join our team →](https://careers.atlas-ui.lo
 
 > [!TIP]  
 > **Looking for an [Enterprise Plan](https://docs.atlas-ui.local/enterprise)?** – **[Speak with Our Sales Team Today!](https://docs.atlas-ui.local/enterprise)**
->
-> Get **enhanced capabilities**, including **custom theming and branding**, **Service Level Agreement (SLA) support**, **Long-Term Support (LTS) versions**, and **more!**
 
 For more information, be sure to check out our [Atlas UI Documentation](https://docs.atlas-ui.local/).
 
 ## Key Features of Atlas UI ⭐
 
-- 🚀 **Effortless Setup**: Install seamlessly using Docker or Kubernetes (kubectl, kustomize or helm) for a hassle-free experience with support for both `:ollama` and `:cuda` tagged images.
+- 🚀 **Effortless Setup**: Install seamlessly via pip, uv, Docker, or Kubernetes (kubectl, kustomize, or helm), with `:ollama` and `:cuda` tagged images available for container deployments.
 
-- 🤝 **Ollama/OpenAI API Integration**: Effortlessly integrate OpenAI-compatible APIs for versatile conversations alongside Ollama models. Customize the OpenAI API URL to link with **LMStudio, GroqCloud, Mistral, OpenRouter, and more**.
+- 🤝 **Broad Model & API Integration**: Connect any OpenAI-compatible API alongside local Ollama models. Point the API URL at **LMStudio, GroqCloud, Mistral, OpenRouter, vLLM, and more** to mix and match providers freely.
 
-- 🛡️ **Granular Permissions and User Groups**: By allowing administrators to create detailed user roles and permissions, we ensure a secure user environment. This granularity not only enhances security but also allows for customized user experiences, fostering a sense of ownership and responsibility amongst users.
+- 🔐 **Granular RBAC & User Groups**: Administrators define detailed roles, groups, and permissions, giving each user exactly the access they need. Secure by default, with tailored experiences per group.
 
-- 📱 **Responsive Design**: Enjoy a seamless experience across Desktop PC, Laptop, and Mobile devices.
+- 🧩 **Plugin Support**: Extend Atlas UI with **Filters**, **Actions**, **Pipes**, **Tools**, and **Skills**. Connect external services through **MCP**, **MCPO**, and **OpenAPI tool servers**. Build custom integrations, rate limits, approval flows, data connections, and more.
 
-- 📱 **Progressive Web App (PWA) for Mobile**: Enjoy a native app-like experience on your mobile device with our PWA, providing offline access on localhost and a seamless user interface.
+- 🤖 **Models & Agents**: Wrap any base model with custom instructions, tools, and knowledge to build specialized agents. Supports dynamic variables, per-user/group access control, and community preset imports via [Atlas UI Community](https://atlas-ui.local/).
 
-- ✒️🔢 **Full Markdown and LaTeX Support**: Elevate your LLM experience with comprehensive Markdown and LaTeX capabilities for enriched interaction.
+- 📝 **Notes**: A dedicated workspace for content outside conversations. Draft with a rich editor, use AI to rewrite selected text, and attach notes to any chat for full-context injection.
 
-- 🎤📹 **Hands-Free Voice/Video Call**: Experience seamless communication with integrated hands-free voice and video call features using multiple Speech-to-Text providers (Local Whisper, OpenAI, Deepgram, Azure) and Text-to-Speech engines (Azure, ElevenLabs, OpenAI, Transformers, WebAPI), allowing for dynamic and interactive chat environments.
+- 📢 **Channels**: Real-time shared spaces where your team and AI models collaborate in one timeline. Tag models to draft or critique, with threads, reactions, pins, and access control.
 
-- 🛠️ **Model Builder**: Easily create Ollama models via the Web UI. Create and add custom characters/agents, customize chat elements, and import models effortlessly through [Atlas UI Community](https://atlas-ui.local/) integration.
+- 🧠 **Persistent Memory**: The AI remembers facts about you across conversations, carrying context from one chat to the next.
 
-- 🐍 **Native Python Function Calling Tool**: Enhance your LLMs with built-in code editor support in the tools workspace. Bring Your Own Function (BYOF) by simply adding your pure Python functions, enabling seamless integration with LLMs.
+- ✅ **Live Workflow & Message Flow**: Watch the AI build and work through checklists in real time. Queue messages while the AI is still responding; they send automatically when it's ready.
 
-- 💾 **Persistent Artifact Storage**: Built-in key-value storage API for artifacts, enabling features like journals, trackers, leaderboards, and collaborative tools with both personal and shared data scopes across sessions.
+- 📅 **Calendar & AI Scheduling**: Built-in personal and shared calendars with month/week/day views, recurring events, color coding, attendees, and reminders. Models manage your schedule conversationally through native function calling.
 
-- 📚 **Local RAG Integration**: Dive into the future of chat interactions with groundbreaking Retrieval Augmented Generation (RAG) support using your choice of 9 vector databases and multiple content extraction engines (Tika, Docling, Document Intelligence, Mistral OCR, PaddleOCR-vl, External loaders). Load documents directly into chat or add files to your document library, effortlessly accessing them using the `#` command before a query.
+- ⏱️ **Automations**: Schedule prompts to run on recurring schedules, with runs surfaced on your calendar and each completed run linking back to the chat it produced.
 
-- 🔍 **Web Search for RAG**: Perform web searches using 15+ providers including `SearXNG`, `Google PSE`, `Brave Search`, `Kagi`, `Mojeek`, `Tavily`, `Perplexity`, `serpstack`, `serper`, `Serply`, `DuckDuckGo`, `SearchApi`, `SerpApi`, `Bing`, `Jina`, `Exa`, `Sougou`, `Azure AI Search`, and `Ollama Cloud`, injecting results directly into your chat experience.
+- 📱 **Responsive Design & PWA**: Seamless experience across desktop, laptop, and mobile, with a Progressive Web App for native app-like feel and offline access on localhost.
 
-- 🌐 **Web Browsing Capability**: Seamlessly integrate websites into your chat experience using the `#` command followed by a URL. This feature allows you to incorporate web content directly into your conversations, enhancing the richness and depth of your interactions.
+- ✒️🔢 **Full Markdown and LaTeX Support**: Comprehensive Markdown and LaTeX capabilities for enriched interaction.
 
-- 🎨 **Image Generation & Editing Integration**: Create and edit images using multiple engines including OpenAI's DALL-E, Gemini, ComfyUI (local), and AUTOMATIC1111 (local), with support for both generation and prompt-based editing workflows.
+- 🎤📹 **Hands-Free Voice/Video Call**: Integrated voice and video calls with multiple Speech-to-Text providers (Local Whisper, OpenAI, Deepgram, Azure) and Text-to-Speech engines (Azure, ElevenLabs, OpenAI, Transformers, WebAPI).
 
-- ⚙️ **Many Models Conversations**: Effortlessly engage with various models simultaneously, harnessing their unique strengths for optimal responses. Enhance your experience by leveraging a diverse set of models in parallel.
+- 💾 **Persistent Artifact Storage**: Built-in key-value storage API for artifacts, enabling journals, trackers, leaderboards, and collaborative tools with personal and shared data scopes.
 
-- 🔐 **Role-Based Access Control (RBAC)**: Ensure secure access with restricted permissions; only authorized individuals can access your Ollama, and exclusive model creation/pulling rights are reserved for administrators.
+- 📚 **Local RAG Integration**: Retrieval Augmented Generation backed by 9 vector databases and multiple content-extraction engines (Tika, Docling, Document Intelligence, Mistral OCR, PaddleOCR-vl, external loaders). Supports hybrid search (BM25 + vector) with reranking and full-context mode. Load documents into chat or pull them from your library with the `#` command.
 
-- 🗄️ **Flexible Database & Storage Options**: Choose from SQLite (with optional encryption), PostgreSQL, or configure cloud storage backends (S3, Google Cloud Storage, Azure Blob Storage) for scalable deployments.
+- 🔍 **Web Search for RAG**: Search the web through dozens of providers including `SearXNG`, `Google PSE`, `Brave Search`, `Kagi`, `Mojeek`, `Tavily`, `Perplexity`, `Firecrawl`, `serpstack`, `serper`, `Serply`, `DuckDuckGo`, `SearchApi`, `SerpApi`, `Bing`, `Jina`, `Exa`, `Sougou`, `Azure AI Search`, and `Ollama Cloud`, injecting results directly into the conversation.
 
-- 🔍 **Advanced Vector Database Support**: Select from 9 vector database options including ChromaDB, PGVector, Qdrant, Milvus, Elasticsearch, OpenSearch, Pinecone, S3Vector, and Oracle 23ai for optimal RAG performance.
+- 🌐 **Web Browsing Capability**: Pull websites into chat with the `#` command followed by a URL, or let the model fetch them on its own when needed.
 
-- 🔐 **Enterprise Authentication**: Full support for LDAP/Active Directory integration, SCIM 2.0 automated provisioning, and SSO via trusted headers alongside OAuth providers. Enterprise-grade user and group provisioning through SCIM 2.0 protocol, enabling seamless integration with identity providers like Okta, Azure AD, and Google Workspace for automated user lifecycle management.
+- 🎨 **Image Generation & Editing**: Create and edit images with multiple engines including OpenAI DALL·E, Gemini, ComfyUI (local), and AUTOMATIC1111 (local), supporting both generation and prompt-based editing.
 
-- ☁️ **Cloud-Native Integration**: Native support for Google Drive and OneDrive/SharePoint file picking, enabling seamless document import from enterprise cloud storage.
+- ⚙️ **Multi-Model Conversations**: Engage several models at once, harnessing their individual strengths in parallel for the best possible responses.
 
-- 📊 **Production Observability**: Built-in OpenTelemetry support for traces, metrics, and logs, enabling comprehensive monitoring with your existing observability stack.
+- 📊 **Usage Analytics & Model Evaluation**: Admin dashboards track message volume, token consumption, and cost across users and models. Evaluate models with a built-in arena, A/B testing, and ELO-based leaderboards.
 
-- ⚖️ **Horizontal Scalability**: Redis-backed session management and WebSocket support for multi-worker and multi-node deployments behind load balancers.
+- 🗄️ **Flexible Database & Storage**: Choose SQLite (with optional encryption) or PostgreSQL, and store files locally or on S3, Google Cloud Storage, or Azure Blob Storage.
 
-- 🌐🌍 **Multilingual Support**: Experience Atlas UI in your preferred language with our internationalization (i18n) support. Join us in expanding our supported languages! We're actively seeking contributors!
+- 🧬 **Advanced Vector Database Support**: Pick from 9 vector databases: ChromaDB, PGVector, Qdrant, Milvus, Elasticsearch, OpenSearch, Pinecone, S3Vector, and Oracle 23ai.
 
-- 🧩 **Pipelines, Atlas UI Plugin Support**: Seamlessly integrate custom logic and Python libraries into Atlas UI using [Pipelines Plugin Framework](https://github.com/atlas-ui/pipelines). Launch your Pipelines instance, set the OpenAI URL to the Pipelines URL, and explore endless possibilities. [Examples](https://github.com/atlas-ui/pipelines/tree/main/examples) include **Function Calling**, User **Rate Limiting** to control access, **Usage Monitoring** with tools like Langfuse, **Live Translation with LibreTranslate** for multilingual support, **Toxic Message Filtering** and much more.
+- 🪪 **Enterprise Authentication & Provisioning**: Full LDAP/Active Directory integration, SSO via trusted headers and OAuth providers, and SCIM 2.0 automated provisioning for identity providers like Okta, Azure AD, and Google Workspace.
 
-- 🌟 **Continuous Updates**: We are committed to improving Atlas UI with regular updates, fixes, and new features.
+- ☁️ **Cloud-Native File Integration**: Native Google Drive and OneDrive/SharePoint file picking for seamless document import from enterprise cloud storage.
+
+- 🔭 **Production Observability**: Built-in OpenTelemetry support for traces, metrics, and logs, plugging into your existing monitoring stack.
+
+- ⚖️ **Horizontal Scalability**: Redis-backed session management and WebSocket support for multi-worker, multi-node deployments behind load balancers.
+
+- 🌐🌍 **Multilingual Support**: Use Atlas UI in your preferred language with i18n support. We're actively seeking contributors to expand language coverage!
+
+- 🌟 **Continuous Updates**: We're committed to improving Atlas UI with regular updates, fixes, and new features.
+
+- 🛡️ **Transparent Security Process**: Security reports are triaged, fixed, and published as open advisories through a documented responsible-disclosure process. See our [Security Policy](https://github.com/tamstuz/atlas-ui/security).
 
 Want to learn more about Atlas UI's features? Check out our [Atlas UI documentation](https://docs.atlas-ui.local/features) for a comprehensive overview!
+
+## The Atlas UI Ecosystem 🌐
+
+Atlas UI is the core, surrounded by companion apps and infrastructure that extend what your AI can do, where it can reach, and how you run it:
+
+- 💻 **Atlas UI Computer** ([atlas-ui/computer](https://github.com/tamstuz/computer)): A standalone, mobile-first computer and coding agent that runs on the machine you own. Files, terminal, and git in a browser tab, reachable from your phone. Connect it into Atlas UI as a model, or reach it from Telegram, WhatsApp, and more.
+
+- ⚡ **Open Terminal** and **Terminals (Enterprise)** ([atlas-ui/open-terminal](https://github.com/tamstuz/open-terminal) & [atlas-ui/terminals](https://github.com/tamstuz/terminals)): A self-hosted computing environment that plugs into Atlas UI, giving the AI a place to write code, run it, read output, fix errors, and iterate inside the chat. Terminals gives you per-user isolated containers with separate credentials, resource limits, and network rules. Automatic lifecycle management on Docker or Kubernetes.
+
+- 🔄 **oikb** ([atlas-ui/oikb](https://github.com/tamstuz/oikb)): Feed your Knowledge Bases from 45+ sources (GitHub, Confluence, ServiceNow, Salesforce, Jira, Slack, SharePoint, Notion, and more), keeping the tools your team already uses continuously in sync.
+
+- 🖥️ **Native Desktop App** ([atlas-ui/desktop](https://github.com/tamstuz/desktop)): Run Atlas UI as a native app on macOS, Windows, and Linux. System-wide Spotlight chat bar with screenshot capture, push-to-talk voice, and optional fully-local inference via a built-in llama.cpp engine.
+
+Want to learn more? Check out our [Atlas UI documentation](https://docs.atlas-ui.local) for more details!
 
 ---
 
@@ -121,7 +141,7 @@ This will start the Atlas UI server, which you can access at [http://localhost:8
 - **If Ollama is on your computer**, use this command:
 
   ```bash
-  docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/atlas-ui/atlas-ui:main
+  docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/tamstuz/atlas-ui:main
   ```
 
 - **If Ollama is on a Different Server**, use this command:
@@ -129,13 +149,13 @@ This will start the Atlas UI server, which you can access at [http://localhost:8
   To connect to Ollama on another server, change the `OLLAMA_BASE_URL` to the server's URL:
 
   ```bash
-  docker run -d -p 3000:8080 -e OLLAMA_BASE_URL=https://example.com -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/atlas-ui/atlas-ui:main
+  docker run -d -p 3000:8080 -e OLLAMA_BASE_URL=https://example.com -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/tamstuz/atlas-ui:main
   ```
 
 - **To run Atlas UI with Nvidia GPU support**, use this command:
 
   ```bash
-  docker run -d -p 3000:8080 --gpus all --add-host=host.docker.internal:host-gateway -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/atlas-ui/atlas-ui:cuda
+  docker run -d -p 3000:8080 --gpus all --add-host=host.docker.internal:host-gateway -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/tamstuz/atlas-ui:cuda
   ```
 
 ### Installation for OpenAI API Usage Only
@@ -143,7 +163,7 @@ This will start the Atlas UI server, which you can access at [http://localhost:8
 - **If you're only using OpenAI API**, use this command:
 
   ```bash
-  docker run -d -p 3000:8080 -e OPENAI_API_KEY=your_secret_key -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/atlas-ui/atlas-ui:main
+  docker run -d -p 3000:8080 -e OPENAI_API_KEY=your_secret_key -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/tamstuz/atlas-ui:main
   ```
 
 ### Installing Atlas UI with Bundled Ollama Support
@@ -154,14 +174,14 @@ This installation method uses a single container image that bundles Atlas UI wit
   Utilize GPU resources by running the following command:
 
   ```bash
-  docker run -d -p 3000:8080 --gpus=all -v ollama:/root/.ollama -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/atlas-ui/atlas-ui:ollama
+  docker run -d -p 3000:8080 --gpus=all -v ollama:/root/.ollama -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/tamstuz/atlas-ui:ollama
   ```
 
 - **For CPU Only**:
   If you're not using a GPU, use this command instead:
 
   ```bash
-  docker run -d -p 3000:8080 -v ollama:/root/.ollama -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/atlas-ui/atlas-ui:ollama
+  docker run -d -p 3000:8080 -v ollama:/root/.ollama -v atlas-ui:/app/backend/data --name atlas-ui --restart always ghcr.io/tamstuz/atlas-ui:ollama
   ```
 
 Both commands facilitate a built-in, hassle-free installation of both Atlas UI and Ollama, ensuring that you can get everything up and running swiftly.
@@ -183,7 +203,7 @@ If you're experiencing connection issues, it’s often due to the WebUI docker c
 **Example Docker Command**:
 
 ```bash
-docker run -d --network=host -v atlas-ui:/app/backend/data -e OLLAMA_BASE_URL=http://127.0.0.1:11434 --name atlas-ui --restart always ghcr.io/atlas-ui/atlas-ui:main
+docker run -d --network=host -v atlas-ui:/app/backend/data -e OLLAMA_BASE_URL=http://127.0.0.1:11434 --name atlas-ui --restart always ghcr.io/tamstuz/atlas-ui:main
 ```
 
 ### Keeping Your Docker Installation Up-to-Date
@@ -198,7 +218,7 @@ Check our Updating Guide available in our [Atlas UI Documentation](https://docs.
 If you want to try out the latest bleeding-edge features and are okay with occasional instability, you can use the `:dev` tag like this:
 
 ```bash
-docker run -d -p 3000:8080 -v atlas-ui:/app/backend/data --name atlas-ui --add-host=host.docker.internal:host-gateway --restart always ghcr.io/atlas-ui/atlas-ui:dev
+docker run -d -p 3000:8080 -v atlas-ui:/app/backend/data --name atlas-ui --add-host=host.docker.internal:host-gateway --restart always ghcr.io/tamstuz/atlas-ui:dev
 ```
 
 ### Offline Mode
@@ -221,6 +241,10 @@ This project contains code under multiple licenses. The current codebase include
 
 If you have any questions, suggestions, or need assistance, please open an issue or join our
 [Atlas UI Discord community](https://discord.gg/5rJgQTnV4s) to connect with us! 🤝
+
+## Security 🛡️
+
+If you believe you've found a security vulnerability, or something that shouldn't be disclosed publicly, please [reach out confidentially through our responsible disclosure program on GitHub](https://github.com/tamstuz/atlas-ui/security). We accept reports only through GitHub, not through any other platform. Thank you for helping us keep Atlas UI secure!
 
 ## Star History
 

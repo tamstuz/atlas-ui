@@ -53,12 +53,15 @@ def search_yacy(
         # Strip all query parameters from the URL
         query_url = query_url.rstrip('/') + '/yacysearch.json'
 
-    log.debug(f'searching {query_url}')
+    log.debug('searching %s', query_url)
 
     response = requests.get(
         query_url,
         auth=yacy_auth,
         headers={
+            # LICENSE covers this Atlas UI user-agent identifier.
+            # Do not alter, remove, obscure, or replace it except as LICENSE permits:
+            # https://docs.atlas-ui.local/license.
             'User-Agent': 'Atlas UI (https://github.com/tamstuz/atlas-ui) RAG Bot',
             'Accept': 'text/html',
             'Accept-Encoding': 'gzip, deflate',

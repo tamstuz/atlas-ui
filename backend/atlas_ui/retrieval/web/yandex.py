@@ -1,6 +1,5 @@
 import base64
 import io
-import json
 import logging
 import os
 from typing import List, Optional
@@ -12,6 +11,7 @@ from fastapi import Request
 from atlas_ui.env import FORWARD_SESSION_INFO_HEADER_CHAT_ID
 from atlas_ui.retrieval.web.main import SearchResult, get_filtered_results
 from atlas_ui.utils.headers import include_user_info_headers
+from atlas_ui.utils.json_codec import JSONCodec
 
 log = logging.getLogger(__name__)
 
@@ -41,6 +41,9 @@ def search_yandex(
 ) -> List[SearchResult]:
     try:
         headers = {
+            # LICENSE covers this Atlas UI user-agent identifier.
+            # Do not alter, remove, obscure, or replace it except as LICENSE permits:
+            # https://docs.atlas-ui.local/license.
             'User-Agent': 'Atlas UI (https://github.com/tamstuz/atlas-ui) RAG Bot',
             'Authorization': f'Api-Key {yandex_search_api_key}',
         }
@@ -52,7 +55,7 @@ def search_yandex(
         if chat_id:
             headers[FORWARD_SESSION_INFO_HEADER_CHAT_ID] = str(chat_id)
 
-        payload = {} if yandex_search_config == '' else json.loads(yandex_search_config)
+        payload = {} if yandex_search_config == '' else JSONCodec.loads(yandex_search_config)
 
         if type(payload.get('query', None)) != dict:
             payload['query'] = {}
@@ -109,7 +112,7 @@ def search_yandex(
             for result in results[:count]
         ]
 
-        log.info(f'Yandex search results: {results}')
+        log.info('Yandex search results: %s', results)
 
         return results
     except Exception as e:

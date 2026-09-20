@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import logging
+import ssl
+from functools import lru_cache
 
+from atlas_ui.env import AIOHTTP_CLIENT_SESSION_SSL, SEARXNG_CLIENT_CERT_FILE, SEARXNG_CLIENT_KEY_FILE
 from atlas_ui.retrieval.web.main import SearchResult, get_filtered_results
 from atlas_ui.utils.session_pool import get_session
 
@@ -9,6 +12,9 @@ log = logging.getLogger(__name__)
 
 # SearXNG request headers — identifies the bot to instance operators.
 _SEARXNG_HEADERS = {
+    # LICENSE covers this Atlas UI user-agent identifier.
+    # Do not alter, remove, obscure, or replace it except as LICENSE permits:
+    # https://docs.atlas-ui.local/license.
     'User-Agent': 'Atlas UI (https://github.com/tamstuz/atlas-ui) RAG Bot',
     'Accept': 'text/html',
     'Accept-Encoding': 'gzip, deflate',
@@ -17,11 +23,24 @@ _SEARXNG_HEADERS = {
 }
 
 
+@lru_cache
+def _get_ssl_context() -> bool | ssl.SSLContext:
+    if not SEARXNG_CLIENT_CERT_FILE:
+        return AIOHTTP_CLIENT_SESSION_SSL
+
+    ssl_context = ssl.create_default_context()
+    ssl_context.load_cert_chain(
+        certfile=SEARXNG_CLIENT_CERT_FILE,
+        keyfile=SEARXNG_CLIENT_KEY_FILE or None,
+    )
+    return ssl_context
+
+
 async def search_searxng(
     query_url: str,
     query: str,
     count: int,
-    filter_list: list[str | None] | None = None,
+    filter_list: list[str] | None = None,
     **kwargs,
 ) -> list[SearchResult]:
     """Query a SearXNG instance and return results sorted by relevance score.
@@ -48,7 +67,12 @@ async def search_searxng(
     log.debug('searching %s', query_url)
 
     session = await get_session()
-    async with session.get(query_url, headers=_SEARXNG_HEADERS, params=params) as response:
+    async with session.get(
+        query_url,
+        headers=_SEARXNG_HEADERS,
+        params=params,
+        ssl=_get_ssl_context(),
+    ) as response:
         response.raise_for_status()
         payload = await response.json()
 
